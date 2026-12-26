@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# FinBank — proposed review prototype
 
-# Run and deploy your AI Studio app
+**Status:** New AI-assisted replacement concept, not a restoration of the missing application. This separate prototype is provided in `proposed/`; the original application entry point and source files are preserved unchanged.
 
-This contains everything you need to run your app locally.
+## Source finding
+Original index.html references missing /src/main.ts and /src/style.css; history has only initial README and upload commit. Source commit: `055db74`.
 
-View your app in AI Studio: https://ai.studio/apps/664885df-952f-4f2e-a8a2-76b80ce0889c
+## Proposed scope
+A newly proposed local browser-only banking simulation. Demonstrates synthetic account balances, positive integer deposits/withdrawals, insufficient funds validation, transaction history and reset.
 
-## Run Locally
+## Run locally
+Open `proposed/index.html` in a browser, or run `python -m http.server 8000 --directory proposed` from this review folder and open http://localhost:8000. No account, API key, or package installation needed.
 
-**Prerequisites:**  Node.js
+## Verification
+- PASS — initial total 49,500
+- PASS — deposit 500 updates total and history
+- PASS — oversize withdrawal rejected
+- PASS — withdrawal updates balance and history
+- PASS — reset clears history and restores balance
+- PASS — no uncaught browser errors
 
+## Limitations
+No authentication, persistent ledger, real bank integration, real money, account management, payment processing, or backend. Reload resets demo. The screenshot is a real Chromium capture of the proposed local prototype and uses synthetic data only.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Demonstration
+
+![Actual browser screenshot (fictional demo data)](media/demo.png)
+
+[Watch the 30-second UI and JavaScript code walkthrough](media/Tufail_FinBank_30s_Proposed_Walkthrough.mp4) ([download the MP4](media/Tufail_FinBank_30s_Proposed_Walkthrough.mp4?raw=true)).
+
+The walkthrough shows the actual proposed app and code, not restored original code. This educational simulation is not deployed or connected to any real service.
